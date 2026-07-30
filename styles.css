@@ -1,0 +1,429 @@
+/* ================================================================
+   Quote of the Day — a keepsake
+   A goodbye gift: three years of an engineering team's morning quotes.
+   Warm, golden-hour, nostalgic — with a whisper of the thread it came from.
+   Newsreader (display) · Spectral (the quotes) · JetBrains Mono (log detail)
+   ================================================================ */
+
+:root {
+  --bg:        #efe6d4;   /* warm sand paper */
+  --panel:     #faf3e6;   /* card surface */
+  --ink:       #2c2521;   /* warm near-black */
+  --ink-soft:  #6d6053;
+  --ink-faint: #a89a86;
+  --line:      #e2d6bf;   /* hairlines */
+  --spine:     #d9c6a6;   /* the thread, in warm taupe */
+
+  --gold:      #b57e2e;   /* golden-hour accent */
+  --gold-soft: #c99a45;
+  --plum:      #8a5670;   /* soft plum — Viirtue's purple, warmed */
+
+  /* espresso hero — warm coffee-brown, golden glow */
+  --dusk:      #241b14;
+  --dusk-2:    #2e2118;
+  --on-dusk:   #f4e9d6;
+  --on-dusk-soft: #c7b199;
+
+  --node: 44px;
+  --gutter: 74px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Spectral", Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  /* faint warm paper grain */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+/* small utility voice — the "log" detail, kept as a quiet wink */
+.eyebrow, .meta-line, .entry-meta, .result-count, .search, .select {
+  font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+
+/* ---------------- Hero: golden dusk ---------------- */
+.hero {
+  position: relative;
+  background: var(--dusk);
+  background-image:
+    radial-gradient(120% 130% at 15% 115%, rgba(214, 150, 70, 0.42), transparent 55%),
+    radial-gradient(100% 90% at 100% 0%, rgba(120, 80, 50, 0.30), transparent 55%),
+    linear-gradient(180deg, var(--dusk-2), #201810);
+  color: var(--on-dusk);
+  padding: clamp(3rem, 8vw, 6rem) 1.5rem clamp(3.5rem, 9vw, 6.5rem);
+  overflow: hidden;
+}
+.hero::after {   /* soft grain over the dusk too */
+  content: "";
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+.hero-inner { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; }
+
+.eyebrow {
+  margin: 0 0 clamp(1rem, 3vw, 1.6rem);
+  font-size: 0.76rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--on-dusk-soft);
+}
+
+.title {
+  margin: 0;
+  font-family: "Newsreader", Georgia, serif;
+  font-weight: 500;
+  font-style: italic;
+  font-size: clamp(2.9rem, 11vw, 5.6rem);
+  line-height: 1.0;
+  letter-spacing: -0.01em;
+  color: #fff5e6;
+  overflow-wrap: anywhere;
+}
+
+.thesis {
+  margin: clamp(1.3rem, 3.5vw, 2rem) 0 0;
+  max-width: 46ch;
+  font-family: "Spectral", Georgia, serif;
+  font-size: clamp(1.08rem, 2.6vw, 1.32rem);
+  line-height: 1.6;
+  color: var(--on-dusk);
+}
+
+/* the crew — a little group photo, faces gently pinned like a scrapbook */
+.crew { margin-top: clamp(1.6rem, 4vw, 2.3rem); }
+.faces { display: flex; align-items: center; padding-left: 4px; }
+.face {
+  position: relative;
+  width: 46px; height: 46px;
+  flex: none;
+  margin-left: -11px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--dusk-2);
+  border: 2px solid rgba(244, 233, 214, 0.92);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+  transition: transform 0.22s ease;
+}
+.face:first-child { margin-left: 0; }
+.face:nth-child(odd)  { transform: rotate(-4deg); }
+.face:nth-child(even) { transform: rotate(4deg); }
+.face:hover { transform: rotate(0) scale(1.12); z-index: 3; }
+.face img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.face .fi {
+  display: flex; width: 100%; height: 100%;
+  align-items: center; justify-content: center;
+  font-family: "JetBrains Mono", monospace; font-size: 0.72rem; color: var(--on-dusk);
+}
+.crew-cap {
+  margin: 1rem 0 0;
+  font-family: "Newsreader", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1rem, 2.4vw, 1.12rem);
+  line-height: 1.5;
+  color: var(--on-dusk-soft);
+  max-width: 44ch;
+}
+
+.meta-line {
+  margin: clamp(1.6rem, 4vw, 2.3rem) 0 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  color: var(--on-dusk-soft);
+  overflow-wrap: anywhere;
+}
+.meta-line b { color: #f0dcc0; font-weight: 500; }
+.meta-line .sep { color: var(--gold-soft); margin: 0 0.5rem; }
+
+/* the Ricky Bobby bit — pinned like a photo */
+.ricky {
+  margin: clamp(1.6rem, 4vw, 2.3rem) 0 0;
+}
+.ricky img {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid rgba(244, 233, 214, 0.12);
+  transform: rotate(-1.6deg);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  transition: transform 0.22s ease;
+}
+.ricky img:hover { transform: rotate(0) scale(1.015); }
+
+/* ---------------- Controls ---------------- */
+.controls-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter: blur(9px);
+  border-bottom: 1px solid var(--line);
+  padding: 0.8rem 1.5rem;
+}
+.controls {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+.search-field {
+  flex: 1 1 240px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0 0.75rem;
+}
+.search-field:focus-within { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(181, 126, 46, 0.16); }
+.search-field .prompt { color: var(--gold); font-weight: 500; }
+.search {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  padding: 0.55rem 0;
+  font-size: 0.85rem;
+  color: var(--ink);
+}
+.search:focus { outline: none; }
+.search::placeholder { color: var(--ink-faint); }
+
+.select {
+  appearance: none;
+  background: var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7' viewBox='0 0 10 7'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236d6053' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 0.7rem center;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.55rem 2rem 0.55rem 0.75rem;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.select:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+
+.result-count {
+  max-width: 900px;
+  margin: 0.6rem auto 0;
+  font-size: 0.74rem;
+  color: var(--ink-faint);
+  letter-spacing: 0.02em;
+}
+
+/* ---------------- The feed: a thread of faces ---------------- */
+.list {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: clamp(1.8rem, 5vw, 3.2rem) 1.5rem 2rem;
+}
+
+.entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--gutter) 1fr;
+  column-gap: 0.5rem;
+}
+.entry::before {   /* the thread */
+  content: "";
+  position: absolute;
+  left: calc(var(--node) / 2);
+  top: 0; bottom: 0;
+  width: 2px;
+  background: var(--spine);
+}
+.entry:first-child::before { top: calc(var(--node) / 2 + 1.7rem); }
+.entry:last-child::before  { bottom: auto; height: calc(var(--node) / 2 + 1.7rem); }
+
+.node {
+  position: relative;
+  z-index: 1;
+  width: var(--node);
+  height: var(--node);
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--panel);
+  border: 3px solid var(--bg);
+  box-shadow: 0 0 0 1px var(--line), 0 2px 6px rgba(90, 60, 20, 0.14);
+  margin-top: 1.7rem;
+}
+.node img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.node .initials {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.82rem; font-weight: 500; color: var(--plum);
+}
+
+.entry-body {
+  padding: 1.5rem 0 1.5rem 0.3rem;
+  min-width: 0;
+}
+
+.entry-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.55rem;
+  font-size: 0.7rem;
+  color: var(--ink-faint);
+  letter-spacing: 0.01em;
+}
+.entry-meta .idx { color: var(--gold); font-weight: 500; }
+.entry-meta .date { color: var(--ink-soft); }
+.entry-meta .poster { color: var(--ink); }
+
+.quote {
+  margin: 0.75rem 0 0;
+  padding: 0;
+  border: 0;
+  font-family: "Spectral", Georgia, serif;
+  font-size: clamp(1.2rem, 2.8vw, 1.5rem);
+  line-height: 1.55;
+  color: var(--ink);
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+.attr {
+  display: block;
+  margin-top: 0.6rem;
+  font-family: "Newsreader", Georgia, serif;
+  font-style: italic;
+  font-size: 1.02rem;
+  color: var(--ink-soft);
+}
+.attr::before { content: "— "; color: var(--ink-faint); }
+
+/* reactions */
+.reactions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1rem;
+}
+.reaction {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  background: color-mix(in srgb, var(--panel) 70%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 0.14rem 0.5rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+  cursor: default;
+}
+.reaction .emoji { font-size: 0.92rem; font-family: "Apple Color Emoji", "Segoe UI Emoji", sans-serif; }
+.reaction .count { font-weight: 500; font-variant-numeric: tabular-nums; color: var(--ink-faint); }
+
+.reaction .tip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  z-index: 20;
+  max-width: 240px;
+  width: max-content;
+  padding: 0.4rem 0.6rem;
+  background: var(--dusk);
+  color: var(--on-dusk);
+  font-family: "Spectral", serif;
+  font-size: 0.76rem;
+  line-height: 1.4;
+  text-align: center;
+  border-radius: 8px;
+  box-shadow: 0 8px 22px rgba(40, 25, 10, 0.32);
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.reaction .tip::after {
+  content: "";
+  position: absolute;
+  top: 100%; left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: var(--dusk);
+}
+.reaction:hover .tip, .reaction:focus-visible .tip {
+  opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0);
+}
+
+mark { background: rgba(201, 154, 69, 0.34); color: inherit; border-radius: 2px; padding: 0 1px; }
+
+/* gentle scroll reveal */
+.entry { opacity: 0; transform: translateY(12px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.entry.in { opacity: 1; transform: none; }
+
+.empty {
+  text-align: center;
+  color: var(--ink-faint);
+  padding: 4rem 1rem;
+  font-family: "Newsreader", Georgia, serif;
+  font-style: italic;
+  font-size: 1.15rem;
+}
+
+/* ---------------- The goodbye note, in the hero ---------------- */
+.hero-note {
+  margin: clamp(1.8rem, 5vw, 2.8rem) 0 0;
+  padding: clamp(1.5rem, 4vw, 2rem) 0 0;
+  max-width: 46ch;
+  border-top: 1px solid rgba(244, 233, 214, 0.18);
+}
+.ded-note {
+  margin: 0;
+  font-family: "Newsreader", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.18rem, 3vw, 1.5rem);
+  line-height: 1.55;
+  color: var(--on-dusk);
+  text-wrap: balance;
+}
+.ded-sign {
+  margin: 1rem 0 0;
+  font-family: "Newsreader", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.08rem, 2.6vw, 1.3rem);
+  color: var(--gold-soft);
+}
+
+/* ---------------- Footer ---------------- */
+.footer {
+  text-align: center;
+  padding: 3.5rem 1.5rem 4.5rem;
+  color: var(--ink-soft);
+}
+.footer-mark { margin: 0; color: var(--gold); font-size: 1.3rem; letter-spacing: 0.4em; }
+.footer-sub {
+  margin: 1rem 0 0;
+  font-family: "Newsreader", Georgia, serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 560px) {
+  :root { --gutter: 54px; --node: 38px; }
+  .hero { padding-left: 1.2rem; padding-right: 1.2rem; }
+  .entry-body { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+  .node { margin-top: 1.45rem; }
+  .face { width: 37px; height: 37px; margin-left: -11px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entry { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}

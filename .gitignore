@@ -1,0 +1,17 @@
+# Raw Slack export — may contain private content, never publish
+raw-dump.json
+*.raw.json
+
+# OS / editor
+.DS_Store
+node_modules/
+*.log
+
+# installed skills / dev tooling — not part of the site
+.agents/
+.claude/
+skills-lock.json
+
+# fetch helper references the private Slack channel — keep out of a public repo
+fetch-quotes.mjs
+FETCH_INSTRUCTIONS.md

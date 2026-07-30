@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quote of the Day — a keepsake</title>
+  <meta name="description" content="Three years of mornings, one thread, one team. Every quote we ever shared, kept together." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Spectral:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=10" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">every morning &middot; 2023&ndash;2026</p>
+      <h1 class="title">Quote of the&nbsp;Day</h1>
+      <p class="thesis">It began as a small ritual — a name drawn at standup, a few borrowed words posted before the work began. But three years of small mornings become something larger: a record of who we were to each other, kept here so it can never be lost.</p>
+      <div class="crew">
+        <div class="faces" id="faces" aria-label="the people who wrote here"></div>
+      </div>
+      <p class="meta-line" id="meta-line"></p>
+      <figure class="ricky">
+        <img src="data/ricky-bobby.png" alt="If you ain't first, you're last — Ricky Bobby" loading="lazy" />
+      </figure>
+
+      <div class="hero-note">
+        <p class="ded-note">Thank you for the hard work, the long nights, the laughs, the faxes and phone calls, but especially for being you.</p>
+        <p class="ded-sign">Until we meet again.</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="controls-wrap">
+    <div class="controls">
+      <label class="search-field">
+        <span class="prompt">/</span>
+        <input type="search" id="search" class="search" placeholder="search the quotes…" autocomplete="off" />
+      </label>
+      <select id="user-filter" class="select" aria-label="Filter by person"></select>
+      <select id="year-filter" class="select" aria-label="Filter by year"></select>
+      <select id="sort" class="select" aria-label="Sort">
+        <option value="newest">newest first</option>
+        <option value="oldest">oldest first</option>
+        <option value="reactions">most loved</option>
+      </select>
+    </div>
+    <p class="result-count" id="result-count"></p>
+  </div>
+
+  <main id="list" class="list"></main>
+
+  <footer class="footer">
+    <p class="footer-mark">✳</p>
+    <p class="footer-sub">That&rsquo;s all of them — 570 mornings we shared.<br />Thank you for every single one. 💛</p>
+  </footer>
+
+  <script src="data/emoji-map.js"></script>
+  <script src="data/quotes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
