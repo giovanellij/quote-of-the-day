@@ -69,6 +69,10 @@
     const u = USERS[id];
     return (u && u.name) || id || "Unknown";
   }
+  function fullName(id) {
+    const u = USERS[id];
+    return (u && (u.real_name || u.name)) || id || "Unknown";
+  }
   // Resolve a reactor entry (a display name, a user key, or a Slack ID) to a name.
   const NAMES = (window.QUOTE_DATA && window.QUOTE_DATA.names) || {};
   function resolveName(x) {
@@ -138,7 +142,7 @@
         const inner = u.avatar
           ? `<img src="${escapeHtml(u.avatar)}" alt="${escapeHtml(userName(id))}" loading="lazy" />`
           : `<span class="fi">${escapeHtml(initials(id))}</span>`;
-        return `<span class="face" title="${escapeHtml(userName(id))}">${inner}</span>`;
+        return `<span class="face">${inner}<span class="tip">${escapeHtml(fullName(id))}</span></span>`;
       })
       .join("");
   }
@@ -217,7 +221,7 @@
         .join("");
       return `
         <article class="entry">
-          <div class="node" title="${escapeHtml(userName(q.user))}">${node}</div>
+          <div class="node">${node}<span class="tip">${escapeHtml(fullName(q.user))}</span></div>
           <div class="entry-body">
             <div class="entry-meta">
               <span class="idx">${dayNo(q)}</span>

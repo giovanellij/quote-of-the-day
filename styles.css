@@ -106,7 +106,6 @@ body {
   flex: none;
   margin-left: -11px;
   border-radius: 50%;
-  overflow: hidden;
   background: var(--dusk-2);
   border: 2px solid rgba(244, 233, 214, 0.92);
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
@@ -116,7 +115,7 @@ body {
 .face:nth-child(odd)  { transform: rotate(-4deg); }
 .face:nth-child(even) { transform: rotate(4deg); }
 .face:hover { transform: rotate(0) scale(1.12); z-index: 3; }
-.face img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.face img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 50%; }
 .face .fi {
   display: flex; width: 100%; height: 100%;
   align-items: center; justify-content: center;
@@ -250,13 +249,12 @@ body {
   width: var(--node);
   height: var(--node);
   border-radius: 50%;
-  overflow: hidden;
   background: var(--panel);
   border: 3px solid var(--bg);
   box-shadow: 0 0 0 1px var(--line), 0 2px 6px rgba(90, 60, 20, 0.14);
   margin-top: 1.7rem;
 }
-.node img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.node img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 50%; }
 .node .initials {
   width: 100%; height: 100%;
   display: flex; align-items: center; justify-content: center;
@@ -327,7 +325,7 @@ body {
 .reaction .emoji { font-size: 0.92rem; font-family: "Apple Color Emoji", "Segoe UI Emoji", sans-serif; }
 .reaction .count { font-weight: 500; font-variant-numeric: tabular-nums; color: var(--ink-faint); }
 
-.reaction .tip {
+.reaction .tip, .node .tip, .face .tip {
   position: absolute;
   bottom: calc(100% + 8px);
   left: 50%;
@@ -347,7 +345,7 @@ body {
   opacity: 0; visibility: hidden; pointer-events: none;
   transition: opacity 0.15s ease, transform 0.15s ease;
 }
-.reaction .tip::after {
+.reaction .tip::after, .node .tip::after, .face .tip::after {
   content: "";
   position: absolute;
   top: 100%; left: 50%;
@@ -355,8 +353,16 @@ body {
   border: 5px solid transparent;
   border-top-color: var(--dusk);
 }
-.reaction:hover .tip, .reaction:focus-visible .tip {
+.reaction:hover .tip, .reaction:focus-visible .tip,
+.node:hover .tip, .face:hover .tip {
   opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0);
+}
+/* full-name tips on avatars: italic keepsake style, whisper of serif */
+.node .tip, .face .tip {
+  font-family: "Newsreader", Georgia, serif;
+  font-style: italic;
+  font-size: 0.82rem;
+  white-space: nowrap;
 }
 
 mark { background: rgba(201, 154, 69, 0.34); color: inherit; border-radius: 2px; padding: 0 1px; }
