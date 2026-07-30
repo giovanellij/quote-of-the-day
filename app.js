@@ -5,7 +5,7 @@
   const USERS = DATA.users || {};
   const QUOTES = (DATA.quotes || []).slice();
 
-  // Chronological index — each quote is the Nth morning of the thread (#001..#570).
+  // Chronological index — each quote is the Nth morning of the thread (#001..#577).
   const INDEX = {};
   QUOTES.slice().sort((a, b) => a.ts - b.ts).forEach((q, i) => { INDEX[q.id] = i + 1; });
   const PAD = String(QUOTES.length).length;

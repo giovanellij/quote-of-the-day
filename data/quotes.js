@@ -1,11 +1,12 @@
 // REAL DATA — transformed from the Slack "Engineering Quotes" thread (product-development-org).
-// 570 quotes from 2023-04-12 to 2026-07-09. Loaded as a global.
+// 577 quotes from 2023-04-12 to 2026-07-29. Loaded as a global.
+// (570 from the 2026-07-02 export + 7 hand-added from a screenshot on 2026-07-30.)
 window.QUOTE_DATA = {
   "meta": {
     "channel": "product-development-org",
     "generated": "2026-07-02",
     "firstDate": "2023-04-12",
-    "lastDate": "2026-07-09"
+    "lastDate": "2026-07-29"
   },
   "users": {
     "vincent": {
@@ -11878,7 +11879,134 @@ window.QUOTE_DATA = {
       "user": "vincent",
       "text": "The only limit to our realization of tomorrow is our doubts of today.",
       "author": "Franklin D. Roosevelt",
-      "reactions": []
+      "reactions": [
+        {
+          "name": "purple_heart",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "1784035477.000100",
+      "ts": 1784035477,
+      "date": "2026-07-14",
+      "user": "wojciech",
+      "text": "Every new chapter begins with walking through a different door. The office, the titles, and the work stay behind. The people who shaped the journey are the part you carry with you.",
+      "author": "The Machines in the style of the Oracle from the Matrix",
+      "reactions": [
+        {
+          "name": "purple_heart",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "1784121622.000200",
+      "ts": 1784121622,
+      "date": "2026-07-15",
+      "user": "julian",
+      "text": "What kind of tree fits in your hand? A palm tree.",
+      "author": "",
+      "reactions": [
+        {
+          "name": "palm_tree",
+          "count": 2
+        },
+        {
+          "name": "joy",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "1784208101.000300",
+      "ts": 1784208101,
+      "date": "2026-07-16",
+      "user": "vincent",
+      "text": "Be excellent at your craft first, everything else follows. Your network won't come from networking events; it'll come from the people who worked with you and remember you were great. Do the job well, and the next 40 years of opportunities will find you.",
+      "author": "",
+      "reactions": [
+        {
+          "name": "fire",
+          "count": 1
+        },
+        {
+          "name": "purple_heart",
+          "count": 2
+        },
+        {
+          "name": "100",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "1784640135.000400",
+      "ts": 1784640135,
+      "date": "2026-07-21",
+      "user": "wojciech",
+      "text": "Stay far from timid. Only make moves when your heart's in it, and live the phrase, 'Sky's the limit.'",
+      "author": "The Notorious B.I.G.",
+      "reactions": [
+        {
+          "name": "sunglasses",
+          "count": 1
+        },
+        {
+          "name": "milky_way",
+          "count": 1
+        },
+        {
+          "name": "purple_heart",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "1784726392.000500",
+      "ts": 1784726392,
+      "date": "2026-07-22",
+      "user": "julian",
+      "text": "Among things, there is one that no one on earth regrets. That thing is having been brave.",
+      "author": "Jorge Luis Borges",
+      "reactions": [
+        {
+          "name": "purple_heart",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "1784812748.000600",
+      "ts": 1784812748,
+      "date": "2026-07-23",
+      "user": "vincent",
+      "text": "It is literally true that you can succeed best and quickest by helping others to succeed.",
+      "author": "Napoleon Hill",
+      "reactions": [
+        {
+          "name": "purple_heart",
+          "count": 2
+        },
+        {
+          "name": "star2",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "1785331170.000700",
+      "ts": 1785331170,
+      "date": "2026-07-29",
+      "user": "vincent",
+      "text": "The future belongs to those who believe in the beauty of their dreams.",
+      "author": "Eleanor Roosevelt",
+      "reactions": [
+        {
+          "name": "purple_heart",
+          "count": 1
+        }
+      ]
     }
   ]
 };
