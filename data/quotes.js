@@ -1,12 +1,13 @@
 // REAL DATA — transformed from the Slack "Engineering Quotes" thread (product-development-org).
-// 577 quotes from 2023-04-12 to 2026-07-29. Loaded as a global.
-// (570 from the 2026-07-02 export + 7 hand-added from a screenshot on 2026-07-30.)
+// 578 quotes from 2023-04-12 to 2026-07-31. Loaded as a global.
+// (570 from the 2026-07-02 export + 7 hand-added from a screenshot on 2026-07-30
+// + 1 hand-added from a screenshot on 2026-07-31.)
 window.QUOTE_DATA = {
   "meta": {
     "channel": "product-development-org",
     "generated": "2026-07-02",
     "firstDate": "2023-04-12",
-    "lastDate": "2026-07-29"
+    "lastDate": "2026-07-31"
   },
   "users": {
     "vincent": {
@@ -12004,6 +12005,28 @@ window.QUOTE_DATA = {
       "reactions": [
         {
           "name": "purple_heart",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "1785501000.000800",
+      "ts": 1785501000,
+      "date": "2026-07-31",
+      "user": "chris",
+      "text": "A good leader takes a little more than his share of the blame, a little less than his share of the credit.",
+      "author": "Arnold H. Glasow",
+      "reactions": [
+        {
+          "name": "purple_heart",
+          "count": 1
+        },
+        {
+          "name": "wave",
+          "count": 2
+        },
+        {
+          "name": "saluting_face",
           "count": 1
         }
       ]
